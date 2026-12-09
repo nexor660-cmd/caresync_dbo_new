@@ -1,0 +1,10 @@
+{
+	"name": "LG_ADLSGEN2",
+	"properties": {
+		"annotations": [],
+		"type": "AzureBlobFS",
+		"typeProperties": {
+			"url": "https://caresyncprojectnew.dfs.core.windows.net/"
+		}
+	}
+}
