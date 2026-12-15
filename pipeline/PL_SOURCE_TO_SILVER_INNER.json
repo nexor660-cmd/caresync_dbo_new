@@ -413,9 +413,10 @@
 											}
 										},
 										"sink": {
-											"type": "AzureSqlSink",
-											"writeBehavior": "insert",
-											"sqlWriterUseTableLock": false
+											"type": "BinarySink",
+											"storeSettings": {
+												"type": "AzureBlobFSWriteSettings"
+											}
 										},
 										"enableStaging": false
 									},
@@ -434,8 +435,15 @@
 									],
 									"outputs": [
 										{
-											"referenceName": "AzureSqlTable1",
-											"type": "DatasetReference"
+											"referenceName": "DS_Csv_Binary",
+											"type": "DatasetReference",
+											"parameters": {
+												"folder": "landing",
+												"container": {
+													"value": "@concat(activity('Read Table Details').output.firstRow.source_system,'/',activity('Read Table Details').output.firstRow.source_table_name,'/',variables('start_time'))",
+													"type": "Expression"
+												}
+											}
 										}
 									]
 								}
