@@ -206,7 +206,7 @@
 				"type": "Script",
 				"dependsOn": [
 					{
-						"activity": "bronze to silver",
+						"activity": "checking load_type and Update Watermark",
 						"dependencyConditions": [
 							"Succeeded"
 						]
