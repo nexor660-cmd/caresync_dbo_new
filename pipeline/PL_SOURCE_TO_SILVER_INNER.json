@@ -392,39 +392,34 @@
 									"userProperties": [],
 									"typeProperties": {
 										"source": {
-											"type": "AzureSqlSource",
-											"sqlReaderQuery": {
-												"value": "@activity('Read Table Details').output.firstRow.source_path",
-												"type": "Expression"
-											},
-											"queryTimeout": "02:00:00",
-											"partitionOption": "None"
+											"type": "PostgreSqlV2Source",
+											"queryTimeout": "02:00:00"
 										},
 										"sink": {
-											"type": "BinarySink",
-											"storeSettings": {
-												"type": "AzureBlobFSWriteSettings"
-											}
+											"type": "AzureSqlSink",
+											"writeBehavior": "insert",
+											"sqlWriterUseTableLock": false
 										},
-										"enableStaging": false
+										"enableStaging": false,
+										"translator": {
+											"type": "TabularTranslator",
+											"typeConversion": true,
+											"typeConversionSettings": {
+												"allowDataTruncation": true,
+												"treatBooleanAsNumber": false
+											}
+										}
 									},
 									"inputs": [
 										{
-											"referenceName": "AzureSqlTable1",
+											"referenceName": "DS_PostgreSql",
 											"type": "DatasetReference"
 										}
 									],
 									"outputs": [
 										{
-											"referenceName": "DS_Csv_Binary",
-											"type": "DatasetReference",
-											"parameters": {
-												"folder": {
-													"value": "@concat(\n    activity('Read Table Details').output.firstRow.source_system,\n    '/',\n    activity('Read Table Details').output.firstRow.source_table_name,\n    '/',\n    variables('start_time')\n)",
-													"type": "Expression"
-												},
-												"container": "landing"
-											}
+											"referenceName": "AzureSqlTable1",
+											"type": "DatasetReference"
 										}
 									]
 								}
