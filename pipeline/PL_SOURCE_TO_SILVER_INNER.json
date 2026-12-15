@@ -392,19 +392,13 @@
 									"userProperties": [],
 									"typeProperties": {
 										"source": {
-											"type": "BinarySource",
-											"storeSettings": {
-												"type": "AzureBlobFSReadSettings",
-												"recursive": false,
-												"modifiedDatetimeStart": {
-													"value": "@variables('watermarl_value')",
-													"type": "Expression"
-												},
-												"deleteFilesAfterCompletion": false
+											"type": "AzureSqlSource",
+											"sqlReaderQuery": {
+												"value": "@activity('Read Table Details').output.firstRow.source_path",
+												"type": "Expression"
 											},
-											"formatSettings": {
-												"type": "BinaryReadSettings"
-											}
+											"queryTimeout": "02:00:00",
+											"partitionOption": "None"
 										},
 										"sink": {
 											"type": "BinarySink",
@@ -416,15 +410,8 @@
 									},
 									"inputs": [
 										{
-											"referenceName": "DS_Csv_Binary",
-											"type": "DatasetReference",
-											"parameters": {
-												"folder": {
-													"value": "@activity('Read Table Details').output.firstRow.source_path",
-													"type": "Expression"
-												},
-												"container": "source"
-											}
+											"referenceName": "AzureSqlTable1",
+											"type": "DatasetReference"
 										}
 									],
 									"outputs": [
