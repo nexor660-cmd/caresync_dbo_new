@@ -1,5 +1,5 @@
 {
-	"name": "DS_ADS_Parquet",
+	"name": "DS_ADLS_Parquet",
 	"properties": {
 		"linkedServiceName": {
 			"referenceName": "LG_ADLSGEN2",
